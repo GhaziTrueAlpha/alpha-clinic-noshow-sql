@@ -9,3 +9,6 @@
 ## v0.7.0 — 2023-10-28
 - record Add invariant checks for seed totals and risk score sanity implementation notes in DEVLOG
 
+## v0.9.0 — 2024-06-30
+- review Complete clinic seed with cancelled and future scheduled appointments implementation notes in DEVLOG
+
