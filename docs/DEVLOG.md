@@ -12,3 +12,6 @@
 ## v0.9.0 — 2024-06-30
 - review Complete clinic seed with cancelled and future scheduled appointments implementation notes in DEVLOG
 
+## v0.10.0 — 2024-07-09
+- refine Complete clinic seed with cancelled and future scheduled appointments implementation notes in DEVLOG
+
