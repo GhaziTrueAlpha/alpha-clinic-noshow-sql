@@ -15,3 +15,6 @@
 ## v0.10.0 — 2024-07-09
 - refine Complete clinic seed with cancelled and future scheduled appointments implementation notes in DEVLOG
 
+## v0.12.0 — 2025-03-25
+- capture Add long-lead reminder lift and provider league analytics implementation notes in DEVLOG
+
