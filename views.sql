@@ -30,5 +30,20 @@ SELECT
    + CASE WHEN f.reminded = 0 THEN 2 ELSE 0 END
    + CASE WHEN f.insurance = 'selfpay' THEN 1 ELSE 0 END
    + CASE WHEN f.visit_type = 'new' THEN 1 ELSE 0 END
-   + CASE WHEN f.age < 30 THEN 1 ELSE 0 END) AS risk_points
+   + CASE WHEN f.age < 30 THEN 1 ELSE 0 END) AS risk_points,
+  CASE
+    WHEN (CASE WHEN f.prior_noshows >= 2 THEN 3 WHEN f.prior_noshows = 1 THEN 1 ELSE 0 END
+      + CASE WHEN f.lead_days > 21 THEN 3 WHEN f.lead_days > 7 THEN 2 ELSE 0 END
+      + CASE WHEN f.reminded = 0 THEN 2 ELSE 0 END
+      + CASE WHEN f.insurance = 'selfpay' THEN 1 ELSE 0 END
+      + CASE WHEN f.visit_type = 'new' THEN 1 ELSE 0 END
+      + CASE WHEN f.age < 30 THEN 1 ELSE 0 END) >= 7 THEN 'high'
+    WHEN (CASE WHEN f.prior_noshows >= 2 THEN 3 WHEN f.prior_noshows = 1 THEN 1 ELSE 0 END
+      + CASE WHEN f.lead_days > 21 THEN 3 WHEN f.lead_days > 7 THEN 2 ELSE 0 END
+      + CASE WHEN f.reminded = 0 THEN 2 ELSE 0 END
+      + CASE WHEN f.insurance = 'selfpay' THEN 1 ELSE 0 END
+      + CASE WHEN f.visit_type = 'new' THEN 1 ELSE 0 END
+      + CASE WHEN f.age < 30 THEN 1 ELSE 0 END) >= 3 THEN 'medium'
+    ELSE 'low'
+  END AS risk_band
 FROM v_appointment_features f;
