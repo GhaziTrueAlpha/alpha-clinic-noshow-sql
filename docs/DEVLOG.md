@@ -18,3 +18,6 @@
 ## v0.12.0 — 2025-03-25
 - capture Add long-lead reminder lift and provider league analytics implementation notes in DEVLOG
 
+## v0.15.0 — 2026-05-17
+- refine Add high-risk outreach queue and rebooking exposure analytics implementation notes in DEVLOG
+
