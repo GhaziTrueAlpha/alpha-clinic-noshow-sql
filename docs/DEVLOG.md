@@ -21,3 +21,6 @@
 ## v0.15.0 — 2026-05-17
 - refine Add high-risk outreach queue and rebooking exposure analytics implementation notes in DEVLOG
 
+## v0.18.0 — 2026-10-19
+- clarify Flag risk band column and add schedule date anomaly view to clinic pack implementation notes in DEVLOG
+
