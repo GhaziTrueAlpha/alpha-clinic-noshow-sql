@@ -1,3 +1,4 @@
+DROP VIEW IF EXISTS v_schedule_anomalies;
 DROP VIEW IF EXISTS v_noshow_risk;
 DROP VIEW IF EXISTS v_appointment_features;
 
@@ -47,3 +48,16 @@ SELECT
     ELSE 'low'
   END AS risk_band
 FROM v_appointment_features f;
+
+CREATE VIEW v_schedule_anomalies AS
+SELECT a.appointment_id,
+       CASE
+         WHEN a.lead_days != CAST(julianday(a.visit_at) - julianday(a.scheduled_at) AS INTEGER) THEN 'lead_days_mismatch'
+         WHEN a.visit_at <= a.scheduled_at THEN 'visit_not_after_schedule'
+         WHEN a.reminder_hours IS NOT NULL AND a.reminder_hours > a.lead_days * 24 THEN 'reminder_after_visit'
+         ELSE 'unknown'
+       END AS anomaly
+FROM appointments a
+WHERE a.lead_days != CAST(julianday(a.visit_at) - julianday(a.scheduled_at) AS INTEGER)
+   OR a.visit_at <= a.scheduled_at
+   OR (a.reminder_hours IS NOT NULL AND a.reminder_hours > a.lead_days * 24);
