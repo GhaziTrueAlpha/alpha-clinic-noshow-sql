@@ -13,6 +13,7 @@ INSERT INTO expectations (name, actual, want) VALUES
   ('high_risk_upcoming', (SELECT COUNT(*) FROM v_noshow_risk WHERE status = 'scheduled' AND risk_band = 'high'), 3),
   ('medium_risk_upcoming', (SELECT COUNT(*) FROM v_noshow_risk WHERE status = 'scheduled' AND risk_band = 'medium'), 2),
   ('low_risk_upcoming', (SELECT COUNT(*) FROM v_noshow_risk WHERE status = 'scheduled' AND risk_band = 'low'), 1),
+  ('schedule_date_anomalies', (SELECT COUNT(*) FROM v_schedule_anomalies), 0),
   ('duplicate_mrns', (SELECT COUNT(*) - COUNT(DISTINCT mrn) FROM patients), 0),
   ('scores_out_of_range', (SELECT COUNT(*) FROM v_noshow_risk WHERE risk_points < 0 OR risk_points > 12), 0);
 SELECT name, actual, want FROM expectations WHERE actual IS NOT want;
